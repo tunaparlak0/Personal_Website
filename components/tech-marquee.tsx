@@ -19,8 +19,9 @@ function TechTile({ tech }: { tech: Tech }) {
             className="size-7 dark:invert"
           />
         ) : (
-          // Logosu olmayanlarda isim zaten altta yaziyor; kutuda notr isaret
-          <span aria-hidden className="size-2 rounded-full bg-muted-fg/50" />
+          <span className="text-xs font-semibold tracking-tight">
+            {tech.name.split(" ")[0]}
+          </span>
         )}
       </div>
       <span className="text-center text-xs text-muted-fg">{tech.name}</span>
