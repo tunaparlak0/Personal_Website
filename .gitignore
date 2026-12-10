@@ -43,3 +43,6 @@ next-env.d.ts
 
 # claude code local dev server config
 .claude/
+
+# Word gecici kilit dosyalari
+~$*
