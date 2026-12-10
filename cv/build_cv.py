@@ -14,7 +14,7 @@ import sys
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
-from docx.shared import Pt, RGBColor
+from docx.shared import Cm, Pt, RGBColor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cv_content import CONTACT, EN, TR  # noqa: E402
@@ -101,6 +101,18 @@ def bullets(document, items):
 def build(data, out_path):
     doc = Document()
     setup(doc, data["lang"])
+
+    # Fotograf varsa metin akisinin icinde, ortali ve satir ici olarak eklenir;
+    # kayan/cerceveli gorseller ATS ayristiricilarini bozabiliyor.
+    photo = data.get("photo")
+    if photo:
+        photo_path = photo if os.path.isabs(photo) else os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))), photo)
+        if os.path.exists(photo_path):
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_after = Pt(2)
+            p.add_run().add_picture(photo_path, height=Cm(2.6))
 
     # Basliksiz iletisim blogu: ustbilgi degil, govde metni (ATS ustbilgiyi okuyamaz)
     para(doc, CONTACT["name"], size=18, bold=True, space_after=1,

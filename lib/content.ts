@@ -44,7 +44,12 @@ export const techStack: Tech[] = [
   { name: "Apache Kafka", logo: "apachekafka" },
   { name: "Apache Spark", logo: "apachespark" },
   { name: "Hadoop", logo: "apachehadoop" },
+  { name: "Spark MLlib", logo: "apachespark" },
+  { name: "OpenCV", logo: "opencv" },
+  { name: "PyTorch", logo: "pytorch" },
+  { name: "YOLOv8" },
   { name: "Docker", logo: "docker" },
+  { name: "Grafana", logo: "grafana" },
   { name: "AWS EC2" },
   { name: "Nginx", logo: "nginx" },
   { name: "Linux", logo: "linux" },
@@ -69,6 +74,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Docker", logo: "docker" },
       { name: "Nginx", logo: "nginx" },
       { name: "AWS EC2" },
+      { name: "Grafana", logo: "grafana" },
       { name: "GitHub", logo: "github" },
     ],
   },
@@ -92,6 +98,16 @@ export const skillCategories: SkillCategory[] = [
       { name: "Flutter", logo: "flutter" },
       { name: "Dart", logo: "dart" },
       { name: "Python", logo: "python" },
+    ],
+  },
+  {
+    id: "vision",
+    items: [
+      { name: "Python", logo: "python" },
+      { name: "OpenCV", logo: "opencv" },
+      { name: "YOLOv8" },
+      { name: "PyTorch", logo: "pytorch" },
+      { name: "Spark MLlib", logo: "apachespark" },
     ],
   },
   {
@@ -255,6 +271,7 @@ const tr = {
       backend: "Backend & DevOps",
       data: "Veri Mühendisliği (Big Data)",
       game: "Oyun & Mobil Geliştirme",
+      vision: "Görüntü İşleme & ML",
       web: "Web Teknolojileri",
     },
     languages: [
@@ -506,6 +523,7 @@ const en: typeof tr = {
       backend: "Backend & DevOps",
       data: "Data Engineering (Big Data)",
       game: "Game & Mobile Development",
+      vision: "Computer Vision & ML",
       web: "Web Technologies",
     },
     languages: [

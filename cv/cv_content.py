@@ -15,6 +15,9 @@ CONTACT = {
 
 TR = {
     "lang": "tr-TR",
+    # Fotograf eklemek icin: "public/profil.jpg". Su an kapali; eklenince
+    # Turkce surum tek sayfaya sigmiyor (bir projenin cikarilmasi gerekir).
+    "photo": None,
     "title": "Yazılım Mühendisliği Öğrencisi",
     "location": "Adana / Sakarya, Türkiye",
     "sections": {
@@ -26,16 +29,17 @@ TR = {
         "languages": "DİLLER",
     },
     "summary": (
-        "Sakarya Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Backend, bulut ve veri "
-        "mühendisliği tarafında projeler geliştiriyorum: Spring Boot ve Docker ile AWS dağıtımı, "
-        "Kafka ve Spark ile akan veri işleme, OpenCV ile görüntü işleme. Problem çözmekten keyif "
-        "alıyor, öğrenmeye açık bir yaklaşımla kendimi sürekli geliştiriyorum."
+        "Sakarya Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Full-stack web, mobil "
+        "uygulama ve görüntü işlemeye yönelik projelerle ilgileniyorum; backend ve bulut tarafında "
+        "Spring Boot, Docker ve AWS, veri tarafında Kafka ve Spark ile çalışıyorum. Problem çözmekten "
+        "keyif alıyor, öğrenmeye açık bir yaklaşımla kendimi sürekli geliştiriyorum."
     ),
     "skills": [
-        ("Programlama Dilleri", "Java, C#, Python, Dart, TypeScript, JavaScript, SQL, C++"),
-        ("Backend ve Çatılar", "Spring Boot, .NET Core, Next.js, React, Node.js, Fastify, Prisma ORM"),
-        ("Veri Mühendisliği", "Apache Kafka, Apache Spark, Spark MLlib, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL"),
-        ("Araçlar ve Teknolojiler", "Docker, Docker Compose, AWS EC2, Git, GitHub, Nginx, Grafana, OpenCV, Unity Engine, Canva"),
+        ("Backend ve API", "Java, Spring Boot, C#, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
+        ("Web ve Mobil", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, Flutter, Dart"),
+        ("Veri Mühendisliği", "Apache Kafka, Apache Spark Structured Streaming, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
+        ("Görüntü İşleme ve ML", "Python, OpenCV, YOLOv8, PyTorch, Spark MLlib, Optik Akış, Homografi (RANSAC), Kalman Filtresi"),
+        ("DevOps ve Araçlar", "Docker, Docker Compose, AWS EC2, Nginx, Grafana, Git, GitHub, Linux, Unity Engine, Canva"),
     ],
     "experience": [
         {
@@ -117,6 +121,7 @@ TR = {
 
 EN = {
     "lang": "en-US",
+    "photo": None,
     "title": "Software Engineering Student",
     "location": "Adana / Sakarya, Turkiye",
     "sections": {
@@ -128,15 +133,16 @@ EN = {
         "languages": "LANGUAGES",
     },
     "summary": (
-        "Fourth-year Software Engineering student at Sakarya University. I build backend, cloud and "
-        "data engineering projects: Spring Boot and Docker deployments on AWS, streaming pipelines "
-        "with Kafka and Spark, and computer vision with OpenCV."
+        "Fourth-year Software Engineering student at Sakarya University. I work on full-stack web, "
+        "mobile application and computer vision projects, using Spring Boot, Docker and AWS on the "
+        "backend and cloud side and Kafka and Spark on the data side."
     ),
     "skills": [
-        ("Programming Languages", "Java, C#, Python, Dart, TypeScript, JavaScript, SQL, C++"),
-        ("Backend and Frameworks", "Spring Boot, .NET Core, Next.js, React, Node.js, Fastify, Prisma ORM"),
-        ("Data Engineering", "Apache Kafka, Apache Spark, Spark MLlib, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL"),
-        ("Tools and Technologies", "Docker, Docker Compose, AWS EC2, Git, GitHub, Nginx, Grafana, OpenCV, Unity Engine, Canva"),
+        ("Backend and APIs", "Java, Spring Boot, C#, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
+        ("Web and Mobile", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, Flutter, Dart"),
+        ("Data Engineering", "Apache Kafka, Apache Spark Structured Streaming, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
+        ("Computer Vision and ML", "Python, OpenCV, YOLOv8, PyTorch, Spark MLlib, Optical Flow, Homography (RANSAC), Kalman Filter"),
+        ("DevOps and Tools", "Docker, Docker Compose, AWS EC2, Nginx, Grafana, Git, GitHub, Linux, Unity Engine, Canva"),
     ],
     "experience": [
         {

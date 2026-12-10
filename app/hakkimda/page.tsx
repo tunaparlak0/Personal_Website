@@ -71,8 +71,13 @@ export default function AboutPage() {
                           className="size-[18px] shrink-0 dark:invert"
                         />
                       ) : (
-                        <span className="flex size-[18px] shrink-0 items-center justify-center text-[10px] font-semibold text-foreground">
-                          {item.name.slice(0, 2)}
+                        // Logosu olmayan teknolojiler icin notr isaret; bas
+                        // harf basmak "YO YOLOv8" gibi tekrara yol aciyordu.
+                        <span
+                          aria-hidden
+                          className="flex size-[18px] shrink-0 items-center justify-center"
+                        >
+                          <span className="size-1.5 rounded-full bg-muted-fg/50" />
                         </span>
                       )}
                       {item.name}
