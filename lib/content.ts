@@ -149,6 +149,14 @@ export const projectMeta: ProjectMeta[] = [
     ongoing: true,
   },
   {
+    link: "https://github.com/tunaparlak0/kafka-spark-streaming-analytics",
+    tags: ["Kafka", "Spark", "MLlib", "PostgreSQL", "Docker"],
+  },
+  {
+    link: "https://github.com/tunaparlak0/yolo-object-detection",
+    tags: ["YOLOv8", "PyTorch", "Deep Learning", "Colab"],
+  },
+  {
     link: "https://github.com/tunaparlak0/su_sistemi",
     tags: ["Fastify", "React", "Prisma", "PostgreSQL", "JWT"],
   },
@@ -307,6 +315,16 @@ const tr = {
         title: "Hareketli Kameradan Hareketli Nesne Tespiti",
         description:
           "İHA, araç ya da elde taşınan kameradan çekilen videolarda kamera hareketini telafi ederek gerçekten hareket eden nesneleri tespit eden ve takip eden sistem. Optik akış ile kare arası hareketi çıkarıp RANSAC homografisiyle global kamera hareketini kestiriyor, telafi edilmiş karelerde MOG2 ile ön planı ayırıyor ve sınıftan bağımsız Kalman/IoU takipçisiyle kalıcı hareketli nesneleri izliyor.",
+      },
+      {
+        title: "Gerçek Zamanlı Uçuş Rötarı Tahmini",
+        description:
+          "Kafka, Spark Structured Streaming ve MLlib ile kurduğum uçtan uca akan veri analitiği sistemi. ABD iç hat uçuşları Kafka'ya tek tek akıtılıyor, Spark her 10 saniyede bir mikro-batch işleyip eğitilmiş modelle uçuşun 15 dakikadan fazla rötarlı inip inmeyeceğini tahmin ediyor; sonuçlar PostgreSQL'e yazılıp Grafana panosunda canlı gösteriliyor. Tüm servisler Docker Compose ile ayağa kalkıyor.",
+      },
+      {
+        title: "YOLO ile Nesne Tespiti",
+        description:
+          "COCO üzerinde ön eğitilmiş YOLOv8n modelini Aquarium veri kümesinde (7 sınıf, 638 görsel) ince ayarladığım derin öğrenme çalışması. Eğitim yalnızca train bölümüyle yapılıyor, en iyi ağırlık validation ile seçiliyor ve test bölümü yalnızca en sonda bir kez değerlendiriliyor.",
       },
       {
         title: "Full-Stack Su ve Fatura Yönetim Sistemi",
@@ -548,6 +566,16 @@ const en: typeof tr = {
         title: "Moving Object Detection from a Moving Camera",
         description:
           "A system that detects and tracks genuinely moving objects in footage from UAV, vehicle or handheld cameras by compensating for camera ego-motion. It estimates inter-frame motion with optical flow, recovers global camera motion through RANSAC homography, extracts the foreground with MOG2 on the compensated frames, and follows persistent movers with a class-agnostic Kalman/IoU tracker.",
+      },
+      {
+        title: "Real-Time Flight Delay Prediction",
+        description:
+          "An end-to-end streaming analytics system built with Kafka, Spark Structured Streaming and MLlib. US domestic flights are streamed into Kafka one by one; Spark processes a micro-batch every 10 seconds and a trained model predicts whether each flight will arrive more than 15 minutes late. Results are written to PostgreSQL and shown live on a Grafana dashboard, with every service orchestrated through Docker Compose.",
+      },
+      {
+        title: "Object Detection with YOLO",
+        description:
+          "A deep learning project fine-tuning a COCO-pretrained YOLOv8n on the Aquarium dataset (7 classes, 638 images). Training uses the train split only, the best checkpoint is selected on validation, and the test split is evaluated once at the very end.",
       },
       {
         title: "Full-Stack Water & Billing Management System",
