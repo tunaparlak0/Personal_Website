@@ -450,6 +450,8 @@ const tr = {
       "Doğrulama geçersiz oldu. Lütfen kutuyu tekrar işaretleyip yeniden gönderin.",
     errorServer:
       "Mesaj şu anda iletilemiyor (sunucu kaynaklı). Doğrudan e-posta yazabilirsiniz.",
+    errorRate:
+      "Kısa sürede çok fazla mesaj gönderildi. Lütfen birkaç dakika sonra tekrar deneyin.",
     captchaMissing:
       "reCAPTCHA yapılandırılmamış: NEXT_PUBLIC_RECAPTCHA_SITE_KEY tanımlı değil.",
   },
@@ -702,6 +704,8 @@ const en: typeof tr = {
       "The verification expired. Please tick the box again and resend.",
     errorServer:
       "The message cannot be delivered right now (server side). Please email me directly.",
+    errorRate:
+      "Too many messages in a short time. Please try again in a few minutes.",
     captchaMissing:
       "reCAPTCHA is not configured: NEXT_PUBLIC_RECAPTCHA_SITE_KEY is missing.",
   },

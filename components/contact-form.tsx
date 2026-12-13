@@ -7,7 +7,7 @@ import { Check, Loader2, Send, X } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 
 type Status = "idle" | "loading" | "success" | "error";
-type ErrorKind = "generic" | "captcha" | "server";
+type ErrorKind = "generic" | "captcha" | "server" | "rate";
 
 export function ContactForm() {
   const [formStatus, setFormStatus] = useState<Status>("idle");
@@ -57,14 +57,20 @@ export function ContactForm() {
         setFormStatus("success");
         form.reset();
       } else {
-        // 400: captcha reddedildi, 5xx: sunucu/e-posta servisi sorunu
-        setErrorKind(response.status === 400 ? "captcha" : "server");
-        setFormStatus("error");
-        console.error(
-          "İletişim formu hatası:",
-          response.status,
-          await response.text(),
+        const data = await response.json().catch(() => ({}));
+        // 429: hiz siniri, 400 + code=captcha: dogrulama reddedildi,
+        // diger 400: gecersiz alan, 5xx: sunucu/e-posta servisi sorunu
+        setErrorKind(
+          response.status === 429
+            ? "rate"
+            : response.status === 400
+              ? data.code === "captcha"
+                ? "captcha"
+                : "generic"
+              : "server",
         );
+        setFormStatus("error");
+        console.error("İletişim formu hatası:", response.status, data);
       }
     } catch (err) {
       setErrorKind("generic");
@@ -93,6 +99,7 @@ export function ContactForm() {
           <input
             type="text"
             name="name"
+            maxLength={100}
             id="name"
             required
             disabled={disabled}
@@ -111,6 +118,7 @@ export function ContactForm() {
           <input
             type="email"
             name="email"
+            maxLength={254}
             id="email"
             required
             disabled={disabled}
@@ -129,6 +137,7 @@ export function ContactForm() {
         </label>
         <textarea
           name="message"
+          maxLength={5000}
           id="message"
           rows={4}
           required
@@ -188,7 +197,9 @@ export function ContactForm() {
             ? t.contact.errorCaptcha
             : errorKind === "server"
               ? t.contact.errorServer
-              : t.contact.errorText}
+              : errorKind === "rate"
+                ? t.contact.errorRate
+                : t.contact.errorText}
         </p>
       )}
     </form>
