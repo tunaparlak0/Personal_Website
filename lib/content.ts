@@ -442,8 +442,9 @@ const tr = {
     messagePlaceholder: "Mesajınızı buraya yazın...",
     send: "Gönder",
     sending: "Gönderiliyor...",
-    sent: "Mesaj gönderildi",
-    errorButton: "Hata, tekrar dene",
+    sentTitle: "Mesajın ulaştı, teşekkürler!",
+    sentText: "En kısa sürede e-posta adresinden dönüş yapacağım.",
+    sendAnother: "Yeni mesaj gönder",
     errorText:
       "Mesaj gönderilemedi. Doğrulamayı tekrarlayıp yeniden deneyebilir ya da doğrudan e-posta yazabilirsiniz.",
     errorCaptcha:
@@ -696,8 +697,9 @@ const en: typeof tr = {
     messagePlaceholder: "Write your message here...",
     send: "Send",
     sending: "Sending...",
-    sent: "Message sent",
-    errorButton: "Failed, try again",
+    sentTitle: "Message received, thank you!",
+    sentText: "I'll get back to you by email as soon as possible.",
+    sendAnother: "Send another message",
     errorText:
       "The message could not be sent. Please complete the verification and try again, or email me directly.",
     errorCaptcha:

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useTheme } from "next-themes";
-import { Check, Loader2, Send, X } from "lucide-react";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -16,20 +16,12 @@ export function ContactForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
   const { resolvedTheme } = useTheme();
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   function resetCaptcha() {
     setCaptchaToken(null);
     recaptchaRef.current?.reset();
   }
-
-  // Gonderim bitince form bir sure sonra tekrar kullanilabilir hale gelsin;
-  // aksi halde buton "Mesaj gönderildi" halinde kilitli kaliyor.
-  useEffect(() => {
-    if (formStatus !== "success" && formStatus !== "error") return;
-    const id = window.setTimeout(() => setFormStatus("idle"), 5000);
-    return () => window.clearTimeout(id);
-  }, [formStatus]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,9 +46,11 @@ export function ContactForm() {
       });
 
       if (response.ok) {
+        // Onay ekrani kalici gosterilir; kullanici isterse yeni mesaj baslatir.
         setFormStatus("success");
         form.reset();
       } else {
+        // Hatada formdaki metin korunur, captcha yeniden isaretlenince tekrar denenebilir.
         const data = await response.json().catch(() => ({}));
         // 429: hiz siniri, 400 + code=captcha: dogrulama reddedildi,
         // diger 400: gecersiz alan, 5xx: sunucu/e-posta servisi sorunu
@@ -84,7 +78,29 @@ export function ContactForm() {
   const fieldClass =
     "w-full rounded-lg border border-border-token bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-fg/70 outline-none transition-colors focus:border-accent-token disabled:opacity-50";
 
-  const disabled = formStatus === "loading" || formStatus === "success";
+  const disabled = formStatus === "loading";
+
+  if (formStatus === "success") {
+    return (
+      <div
+        role="status"
+        className="flex flex-col items-start gap-3 rounded-2xl border border-border-token bg-card p-6"
+      >
+        <CheckCircle2 size={28} className="text-emerald-500" />
+        <div>
+          <p className="font-semibold text-foreground">{t.contact.sentTitle}</p>
+          <p className="mt-1 text-sm text-muted-fg">{t.contact.sentText}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setFormStatus("idle")}
+          className="mt-1 cursor-pointer rounded-lg border border-border-token px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-accent-token/50"
+        >
+          {t.contact.sendAnother}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
@@ -150,8 +166,9 @@ export function ContactForm() {
       <div className="flex justify-center sm:justify-start">
         {siteKey ? (
           <ReCAPTCHA
-            // Tema degisince widget'in yeniden olusmasi icin key veriyoruz
-            key={resolvedTheme === "dark" ? "dark" : "light"}
+            // Tema ya da dil degisince widget'in yeniden olusmasi icin key veriyoruz
+            key={`${resolvedTheme === "dark" ? "dark" : "light"}-${locale}`}
+            hl={locale}
             ref={recaptchaRef}
             sitekey={siteKey}
             onChange={(token) => setCaptchaToken(token)}
@@ -169,24 +186,13 @@ export function ContactForm() {
         disabled={disabled || !captchaToken}
         className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-token px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto cursor-pointer"
       >
-        {formStatus === "loading" && (
+        {formStatus === "loading" ? (
           <>
             <Loader2 size={16} className="animate-spin" /> {t.contact.sending}
           </>
-        )}
-        {formStatus === "idle" && (
+        ) : (
           <>
             <Send size={16} /> {t.contact.send}
-          </>
-        )}
-        {formStatus === "success" && (
-          <>
-            <Check size={16} /> {t.contact.sent}
-          </>
-        )}
-        {formStatus === "error" && (
-          <>
-            <X size={16} /> {t.contact.errorButton}
           </>
         )}
       </button>
