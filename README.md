@@ -1,38 +1,59 @@
-Site linki: https://portfolyowebsite-wine.vercel.app/
+# Personal Website
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+My personal portfolio website, built with Next.js, React and Tailwind CSS. It presents who I am, my experience, my software projects and my graphic design work, and lets visitors download my CV or contact me through a protected form.
 
-## Getting Started
+**Live site:** https://portfolyowebsite-wine.vercel.app/
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Pages:** home, about (`/hakkimda`), experience (`/deneyim`), projects (`/projeler`), designs (`/tasarimlar`) and contact (`/iletisim`). The old English paths `/about` and `/contact` redirect to the new ones.
+- **Two languages:** Turkish and English, switched with a toggle; the choice is remembered in the browser.
+- **Light and dark theme** with `next-themes`.
+- **Design gallery** with posters, badges and event visuals I designed.
+- **Animations** with Framer Motion: fade-ins, a scrolling marquee of the technologies I use and a dotted background pattern.
+- **CV download** in Turkish and English (PDF). The CV is generated as an ATS-friendly Word file by a Python script (`cv/build_cv.py`).
+- **Contact form** that sends email through [Resend](https://resend.com), protected by Google reCAPTCHA v2, input validation and a simple per-IP rate limit.
+- **Security headers:** a strict Content Security Policy, HSTS, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` (see `next.config.ts`).
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · next-themes · Resend · reCAPTCHA v2 · Vercel
+
+## Project structure
+
+```
+app/            pages (App Router) and the contact API route (app/api/contact)
+components/     navigation, footer, theme and language toggles, galleries, contact form
+components/ui/  small animation components (blur fade, marquee, dot pattern)
+lib/content.ts  all site text in Turkish and English
+cv/             CV generator script and the generated Word files
+public/         images, technology icons, design work and the CV PDFs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install the dependencies:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. Copy `.env.example` to `.env.local` and fill in the keys:
 
-To learn more about Next.js, take a look at the following resources:
+   | Variable | Purpose |
+   |---|---|
+   | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA v2 site key (checkbox) |
+   | `RECAPTCHA_SECRET_KEY` | reCAPTCHA v2 secret key |
+   | `RESEND_API_KEY` | Resend API key for sending contact emails |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Start the development server and open http://localhost:3000:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+To regenerate the CV files, run `python cv/build_cv.py` (requires `python-docx`).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copyright (c) 2026 Tuna Parlak. All rights reserved. The source code is public for viewing only and may not be used, copied, modified or distributed without written permission; see [LICENSE](LICENSE) for details, including the notice for starter code from create-next-app.
