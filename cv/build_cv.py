@@ -131,7 +131,7 @@ def build(data, out_path):
 
     heading(doc, s["skills"])
     skill_rows = list(data["skills"]) + [(
-        s["languages"].capitalize(),
+        s["languages"].capitalize().replace("\u0307", ""),
         ", ".join(f"{name} ({level})" for name, level in data["languages"]),
     )]
     for label, value in skill_rows:

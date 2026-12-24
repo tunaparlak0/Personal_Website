@@ -30,16 +30,15 @@ TR = {
     },
     "summary": (
         "Sakarya Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Full-stack web, mobil "
-        "uygulama ve görüntü işlemeye yönelik projelerle ilgileniyorum; backend ve bulut tarafında "
-        "Spring Boot, Docker ve AWS, veri tarafında Kafka ve Spark ile çalışıyorum. Problem çözmekten "
-        "keyif alıyor, öğrenmeye açık bir yaklaşımla kendimi sürekli geliştiriyorum."
+        "uygulama ve görüntü işlemeye yönelik projelerle ilgileniyorum. Ayrıca sosyal medya ve "
+        "tasarımla da ilgileniyorum."
     ),
     "skills": [
         ("Backend ve API", "Java, Spring Boot, C#, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
         ("Web ve Mobil", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, Flutter, Dart"),
-        ("Veri Mühendisliği", "Apache Kafka, Apache Spark Structured Streaming, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
-        ("Görüntü İşleme ve ML", "Python, OpenCV, YOLOv8, PyTorch, Spark MLlib, Optik Akış, Homografi (RANSAC), Kalman Filtresi"),
-        ("DevOps ve Araçlar", "Docker, Docker Compose, AWS EC2, Nginx, Grafana, Git, GitHub, Linux, Unity Engine, Canva"),
+        ("Veri Mühendisliği", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
+        ("Görüntü İşleme ve ML", "Python, C++, OpenCV, YOLOv8, PyTorch"),
+        ("DevOps ve Araçlar", "Docker, Grafana, Git, GitHub, Linux, Unity Engine, Canva"),
     ],
     "experience": [
         {
@@ -134,15 +133,15 @@ EN = {
     },
     "summary": (
         "Fourth-year Software Engineering student at Sakarya University. I work on full-stack web, "
-        "mobile application and computer vision projects, using Spring Boot, Docker and AWS on the "
-        "backend and cloud side and Kafka and Spark on the data side."
+        "mobile application and computer vision projects. I am also interested in social media and "
+        "design."
     ),
     "skills": [
         ("Backend and APIs", "Java, Spring Boot, C#, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
         ("Web and Mobile", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, Flutter, Dart"),
-        ("Data Engineering", "Apache Kafka, Apache Spark Structured Streaming, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
-        ("Computer Vision and ML", "Python, OpenCV, YOLOv8, PyTorch, Spark MLlib, Optical Flow, Homography (RANSAC), Kalman Filter"),
-        ("DevOps and Tools", "Docker, Docker Compose, AWS EC2, Nginx, Grafana, Git, GitHub, Linux, Unity Engine, Canva"),
+        ("Data Engineering", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
+        ("Computer Vision and ML", "Python, C++, OpenCV, YOLOv8, PyTorch"),
+        ("DevOps and Tools", "Docker, Grafana, Git, GitHub, Linux, Unity Engine, Canva"),
     ],
     "experience": [
         {
