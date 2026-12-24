@@ -5,7 +5,7 @@ CONTACT = {
     "name": "TUNA PARLAK",
     "email": "tunaparlak001@gmail.com",
     "phone": "+90 554 023 24 56",
-    # ATS, baglanti metnini degil duz adresi okur; adresler acik yazilir.
+    # ATS reads the visible text, so each link shows the plain address (and is clickable).
     "links": [
         "linkedin.com/in/tuna-parlak-276668351",
         "github.com/tunaparlak0",
@@ -37,7 +37,7 @@ TR = {
         ("Backend ve API", "Java, Spring Boot, C#, C++, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
         ("Web ve Mobil", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo, Flutter, Dart"),
         ("Veri Mühendisliği", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
-        ("Görüntü İşleme ve ML", "Python, OpenCV, YOLOv8, PyTorch, CVAT"),
+        ("Görüntü İşleme ve ML", "Python, OpenCV, YOLO, PyTorch, CVAT"),
         ("DevOps ve Araçlar", "Docker, Grafana, GitHub, Linux, Unity Engine, Canva"),
     ],
     "experience": [
@@ -141,7 +141,7 @@ EN = {
         ("Backend and APIs", "Java, Spring Boot, C#, C++, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
         ("Web and Mobile", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo, Flutter, Dart"),
         ("Data Engineering", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
-        ("Computer Vision and ML", "Python, OpenCV, YOLOv8, PyTorch, CVAT"),
+        ("Computer Vision and ML", "Python, OpenCV, YOLO, PyTorch, CVAT"),
         ("DevOps and Tools", "Docker, Grafana, GitHub, Linux, Unity Engine, Canva"),
     ],
     "experience": [

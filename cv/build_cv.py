@@ -13,6 +13,7 @@ import sys
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
@@ -54,6 +55,24 @@ def para(document, text="", size=10, bold=False, space_before=0, space_after=2,
         run.font.name = FONT
         run.font.color.rgb = color
     return p
+
+
+def styled_run(paragraph, text, size, bold=False):
+    run = paragraph.add_run(text)
+    run.bold = bold
+    run.font.size = Pt(size)
+    run.font.name = FONT
+    run.font.color.rgb = BLACK
+    return run
+
+
+def add_hyperlink(paragraph, text, url, size):
+    """Clickable link whose visible text is the plain address, so ATS still reads it."""
+    rid = paragraph.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    link = paragraph._p.makeelement(qn("w:hyperlink"), {qn("r:id"): rid})
+    run = styled_run(paragraph, text, size)
+    link.append(run._r)  # moves the run inside the hyperlink element
+    paragraph._p.append(link)
 
 
 def heading(document, text):
@@ -121,8 +140,11 @@ def build(data, out_path):
          align=WD_ALIGN_PARAGRAPH.CENTER)
     para(doc, f"{CONTACT['email']} | {CONTACT['phone']} | {data['location']}",
          size=10, space_after=1, align=WD_ALIGN_PARAGRAPH.CENTER)
-    para(doc, " | ".join(CONTACT["links"]), size=10, space_after=2,
-         align=WD_ALIGN_PARAGRAPH.CENTER)
+    links = para(doc, size=10, space_after=2, align=WD_ALIGN_PARAGRAPH.CENTER)
+    for i, address in enumerate(CONTACT["links"]):
+        if i:
+            styled_run(links, " | ", 10)
+        add_hyperlink(links, address, f"https://{address}", 10)
 
     s = data["sections"]
 
