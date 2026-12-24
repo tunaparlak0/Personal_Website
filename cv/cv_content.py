@@ -48,7 +48,7 @@ TR = {
             "date": "Eylül 2026 – Devam ediyor",
             "bullets": [
                 "Topluluğun etkinlik afişlerini, sosyal medya görsellerini ve yaka kartı, roll-up gibi basılı materyallerini Canva ile tasarlıyorum.",
-                "Etkinlik duyurularının görsel dilini yürütüyor, tekrar kullanılabilir şablonlar hazırlıyorum.",
+                "Topluluğun sosyal medya hesaplarını yönetiyor, etkinlik duyurularını paylaşıyorum.",
             ],
         },
         {
@@ -152,7 +152,7 @@ EN = {
             "date": "September 2026 – Present",
             "bullets": [
                 "Design event posters, social media visuals and print materials such as name badges and roll-ups in Canva.",
-                "Shape the visual identity of event announcements and build reusable templates.",
+                "Manage the community's social media accounts and publish event announcements.",
             ],
         },
         {
