@@ -4,7 +4,7 @@
 CONTACT = {
     "name": "TUNA PARLAK",
     "email": "tunaparlak001@gmail.com",
-    "phone": "0554 023 24 56",
+    "phone": "+90 554 023 24 56",
     # ATS, baglanti metnini degil duz adresi okur; adresler acik yazilir.
     "links": [
         "linkedin.com/in/tuna-parlak-276668351",
@@ -30,12 +30,12 @@ TR = {
     },
     "summary": (
         "Sakarya Üniversitesi Yazılım Mühendisliği 4. sınıf öğrencisiyim. Full-stack web, mobil "
-        "uygulama ve görüntü işlemeye yönelik projelerle ilgileniyorum. Ayrıca sosyal medya ve "
+        "uygulama ve görüntü işleme projeleri geliştiriyorum. Ayrıca sosyal medya ve "
         "tasarımla da ilgileniyorum."
     ),
     "skills": [
         ("Backend ve API", "Java, Spring Boot, C#, C++, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
-        ("Web ve Mobil", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, Flutter, Dart"),
+        ("Web ve Mobil", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo, Flutter, Dart"),
         ("Veri Mühendisliği", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
         ("Görüntü İşleme ve ML", "Python, OpenCV, YOLOv8, PyTorch, CVAT"),
         ("DevOps ve Araçlar", "Docker, Grafana, GitHub, Linux, Unity Engine, Canva"),
@@ -93,6 +93,14 @@ TR = {
             ],
         },
         {
+            "title": "Takvim – Mobil Takvim Uygulaması",
+            "tech": "React Native, Expo, TypeScript, SQLite, Cloudflare Workers, Jest",
+            "bullets": [
+                "Expo ve SQLite ile doğum günü, bayram ve maç fikstürlerini gösteren çevrimdışı bir Android/iOS takvim uygulaması geliştirdim.",
+                "Fikstürleri 2 saatte bir güncelleyen bir Cloudflare Worker yazdım; takvim mantığını Jest birim testleriyle doğruladım.",
+            ],
+        },
+        {
             "title": "Cloud Native DevOps Pipeline",
             "tech": "AWS EC2, Docker, Docker Hub, Nginx, Spring Boot, MySQL, Java",
             "bullets": [
@@ -107,15 +115,8 @@ TR = {
                 "Açık/koyu tema ve Türkçe/İngilizce desteği olan duyarlı kişisel web sitesini geliştirip kendi alan adımda yayına aldım.",
             ],
         },
-        {
-            "title": "Unity 2D Oyun Projesi",
-            "tech": "Unity Engine, C#, 2D Fizik, Nesne Yönelimli Programlama",
-            "bullets": [
-                "2D fizik tabanlı mekanikleri, objeler arası etkileşimleri ve oyun içi arayüzleri test ettiğim bir Unity projesi geliştirdim.",
-            ],
-        },
     ],
-    "languages": [("Türkçe", "Ana dil"), ("İngilizce", "B2 (Orta-İleri Seviye)")],
+    "languages": [("Türkçe", "Ana dil"), ("İngilizce", "B2, Orta-İleri Seviye")],
 }
 
 EN = {
@@ -138,7 +139,7 @@ EN = {
     ),
     "skills": [
         ("Backend and APIs", "Java, Spring Boot, C#, C++, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
-        ("Web and Mobile", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, Flutter, Dart"),
+        ("Web and Mobile", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo, Flutter, Dart"),
         ("Data Engineering", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
         ("Computer Vision and ML", "Python, OpenCV, YOLOv8, PyTorch, CVAT"),
         ("DevOps and Tools", "Docker, Grafana, GitHub, Linux, Unity Engine, Canva"),
@@ -150,8 +151,8 @@ EN = {
             "place": "Sakarya, Turkiye",
             "date": "September 2026 – Present",
             "bullets": [
-                "Design the community's event posters, social media visuals and print materials such as name badges and roll-up banners in Canva.",
-                "Run the visual language of event announcements and build reusable templates.",
+                "Design event posters, social media visuals and print materials such as name badges and roll-ups in Canva.",
+                "Shape the visual identity of event announcements and build reusable templates.",
             ],
         },
         {
@@ -175,7 +176,7 @@ EN = {
         },
     ],
     "education": [
-        ("Software Engineering (English), Bachelor's", "Sakarya University", "Sakarya, Turkiye", "2022 – Present"),
+        ("B.Sc. in Software Engineering (English-medium)", "Sakarya University", "Sakarya, Turkiye", "2022 – Present"),
         ("High School Diploma", "Sungurbey Anatolian High School", "Adana, Turkiye", "2017 – 2021"),
     ],
     "projects": [
@@ -196,6 +197,14 @@ EN = {
             ],
         },
         {
+            "title": "Takvim – Mobile Calendar App",
+            "tech": "React Native, Expo, TypeScript, SQLite, Cloudflare Workers, Jest",
+            "bullets": [
+                "Built an offline-first Android/iOS calendar app with Expo and SQLite for birthdays, holidays and football fixtures.",
+                "Wrote a Cloudflare Worker that refreshes fixtures every 2 hours; covered the calendar logic with Jest unit tests.",
+            ],
+        },
+        {
             "title": "Cloud Native DevOps Pipeline",
             "tech": "AWS EC2, Docker, Docker Hub, Nginx, Spring Boot, MySQL, Java",
             "bullets": [
@@ -210,13 +219,6 @@ EN = {
                 "Built and deployed a responsive personal website with light/dark themes and Turkish/English support on its own domain.",
             ],
         },
-        {
-            "title": "Unity 2D Game Project",
-            "tech": "Unity Engine, C#, 2D Physics, Object-Oriented Programming",
-            "bullets": [
-                "Built a Unity project to test 2D physics-based mechanics, object interactions and in-game interfaces.",
-            ],
-        },
     ],
-    "languages": [("Turkish", "Native"), ("English", "B2 (Upper-Intermediate)")],
+    "languages": [("Turkish", "Native"), ("English", "B2, Upper-Intermediate")],
 }
