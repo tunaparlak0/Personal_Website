@@ -25,12 +25,15 @@ export const techStack: Tech[] = [
   { name: "Spring Boot", logo: "springboot" },
   { name: ".NET Core", logo: "dotnet" },
   { name: "C#" }, // simpleicons'ta C# logosu yok
+  { name: "C++", logo: "cplusplus" },
   { name: "Python", logo: "python" },
   { name: "TypeScript", logo: "typescript" },
   { name: "JavaScript", logo: "javascript" },
   { name: "HTML", logo: "html5" },
   { name: "CSS", logo: "css" },
   { name: "React", logo: "react" },
+  { name: "React Native", logo: "react" },
+  { name: "Expo", logo: "expo" },
   { name: "Next.js", logo: "nextdotjs" },
   { name: "Tailwind CSS", logo: "tailwindcss" },
   { name: "Vite", logo: "vite" },
@@ -47,7 +50,8 @@ export const techStack: Tech[] = [
   { name: "Spark MLlib", logo: "apachespark" },
   { name: "OpenCV", logo: "opencv" },
   { name: "PyTorch", logo: "pytorch" },
-  { name: "YOLOv8" },
+  { name: "YOLO" },
+  { name: "CVAT" },
   { name: "Docker", logo: "docker" },
   { name: "Grafana", logo: "grafana" },
   { name: "AWS EC2" },
@@ -58,6 +62,7 @@ export const techStack: Tech[] = [
   { name: "Flutter", logo: "flutter" },
   { name: "Dart", logo: "dart" },
   { name: "Unity", logo: "unity" },
+  { name: "Canva", logo: "canva" },
 ];
 
 export type SkillCategory = { id: string; items: Tech[] };
@@ -69,6 +74,7 @@ export const skillCategories: SkillCategory[] = [
     items: [
       { name: "Java & Spring Boot", logo: "springboot" },
       { name: ".NET Core", logo: "dotnet" },
+      { name: "C++", logo: "cplusplus" },
       { name: "Node.js & Fastify", logo: "fastify" },
       { name: "Prisma ORM", logo: "prisma" },
       { name: "Docker", logo: "docker" },
@@ -95,9 +101,10 @@ export const skillCategories: SkillCategory[] = [
     items: [
       { name: "Unity Engine", logo: "unity" },
       { name: "C#" },
+      { name: "React Native", logo: "react" },
+      { name: "Expo", logo: "expo" },
       { name: "Flutter", logo: "flutter" },
       { name: "Dart", logo: "dart" },
-      { name: "Python", logo: "python" },
     ],
   },
   {
@@ -105,8 +112,9 @@ export const skillCategories: SkillCategory[] = [
     items: [
       { name: "Python", logo: "python" },
       { name: "OpenCV", logo: "opencv" },
-      { name: "YOLOv8" },
+      { name: "YOLO" },
       { name: "PyTorch", logo: "pytorch" },
+      { name: "CVAT" },
       { name: "Spark MLlib", logo: "apachespark" },
     ],
   },
@@ -229,7 +237,7 @@ const tr = {
     greeting: "Merhaba, ben",
     role: "Yazılım Mühendisliği Öğrencisi · Sosyal Medya ve Tasarımcı",
     tagline:
-      "Backend ve bulut tarafında projeler geliştiriyorum. Aynı zamanda GDG on Campus Sakarya Üniversitesi'nde tasarım ve sosyal medya ekibindeyim.",
+      "Full-stack web, mobil uygulama ve görüntü işleme projeleri geliştiriyorum. Ayrıca GDG on Campus Sakarya Üniversitesi'nde tasarım ve sosyal medya ekibindeyim.",
     hireMe: "İletişime geç",
     techTitle: "Teknoloji Yığını",
     techSubtitle: "Projelerimde kullandığım araçlar ve teknolojiler.",
@@ -484,7 +492,7 @@ const en: typeof tr = {
     greeting: "Hi, I'm",
     role: "Software Engineering Student · Social Media & Designer",
     tagline:
-      "I build backend and cloud projects, and I am part of the design and social media team at GDG on Campus Sakarya University.",
+      "I work on full-stack web, mobile application and computer vision projects. I am also part of the design and social media team at GDG on Campus Sakarya University.",
     hireMe: "Get in touch",
     techTitle: "Technology Stack",
     techSubtitle: "Tools and technologies I use in my projects.",
