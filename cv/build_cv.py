@@ -6,8 +6,9 @@ Kurallar: tek sutun, tablo/metin kutusu/ustbilgi/altbilgi/gorsel yok,
 standart yazi tipi, standart bolum basliklari, duz yazilmis baglantilar.
 
 Kullanim:  python cv/build_cv.py
-Cikti:     cv/Tuna_Parlak_CV_TR.docx ve _EN.docx
+Cikti:     public/Tuna_Parlak_CV_TR.docx ve _EN.docx
 """
+import datetime
 import os
 import sys
 
@@ -117,6 +118,21 @@ def bullets(document, items):
         run.font.name = FONT
 
 
+def set_metadata(doc, data):
+    """The Word file is downloadable, so replace python-docx's template metadata."""
+    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None)
+    cp = doc.core_properties
+    cp.author = cp.last_modified_by = "Tuna Parlak"
+    cp.title = "Tuna Parlak - " + ("Özgeçmiş" if data["lang"].startswith("tr") else "CV")
+    cp.comments = ""
+    cp.created = cp.modified = now
+    cp.revision = 1
+    pkg = doc.part.package
+    for rid, rel in list(pkg.rels.items()):
+        if rel.reltype.endswith("/thumbnail"):  # blank template preview
+            del pkg.rels[rid]
+
+
 def build(data, out_path):
     doc = Document()
     setup(doc, data["lang"])
@@ -184,11 +200,14 @@ def build(data, out_path):
         # Tek satir: "Program – Okul, Sehir" solda, tarih sagda
         entry(doc, f"{program} – {school}, {place}", date)
 
+    set_metadata(doc, data)
     doc.save(out_path)
     print("yazildi:", out_path)
 
 
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    build(TR, os.path.join(here, "Tuna_Parlak_CV_TR.docx"))
-    build(EN, os.path.join(here, "Tuna_Parlak_CV_EN.docx"))
+    # The site serves the Word files for download, so they live in public/.
+    public = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
+    build(TR, os.path.join(public, "Tuna_Parlak_CV_TR.docx"))
+    build(EN, os.path.join(public, "Tuna_Parlak_CV_EN.docx"))

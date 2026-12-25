@@ -215,7 +215,7 @@ const tr = {
   common: {
     backHome: "Ana sayfaya dön",
     downloadCv: "CV indir",
-    whichLanguage: "Hangi dilde?",
+    chooseCv: "Dil ve biçim seçin",
     turkish: "Türkçe",
     english: "English",
     viewAll: "Hepsini gör",
@@ -470,7 +470,7 @@ const en: typeof tr = {
   common: {
     backHome: "Back to home",
     downloadCv: "Download CV",
-    whichLanguage: "Which language?",
+    chooseCv: "Choose language and format",
     turkish: "Türkçe",
     english: "English",
     viewAll: "View all",
