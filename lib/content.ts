@@ -59,8 +59,6 @@ export const techStack: Tech[] = [
   { name: "Linux", logo: "linux" },
   { name: "GitHub", logo: "github" },
   { name: "Postman", logo: "postman" },
-  { name: "Flutter", logo: "flutter" },
-  { name: "Dart", logo: "dart" },
   { name: "Unity", logo: "unity" },
   { name: "Canva", logo: "canva" },
 ];
@@ -103,8 +101,6 @@ export const skillCategories: SkillCategory[] = [
       { name: "C#" },
       { name: "React Native", logo: "react" },
       { name: "Expo", logo: "expo" },
-      { name: "Flutter", logo: "flutter" },
-      { name: "Dart", logo: "dart" },
     ],
   },
   {

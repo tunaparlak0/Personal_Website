@@ -35,7 +35,7 @@ TR = {
     ),
     "skills": [
         ("Backend ve API", "Java, Spring Boot, C#, C++, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
-        ("Web ve Mobil", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo, Flutter, Dart"),
+        ("Web ve Mobil", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo"),
         ("Veri Mühendisliği", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
         ("Görüntü İşleme ve ML", "Python, OpenCV, YOLO, PyTorch, CVAT"),
         ("DevOps ve Araçlar", "Docker, Grafana, GitHub, Linux, Unity Engine, Canva"),
@@ -139,7 +139,7 @@ EN = {
     ),
     "skills": [
         ("Backend and APIs", "Java, Spring Boot, C#, C++, .NET Core, Node.js, Fastify, Prisma ORM, REST API, JWT"),
-        ("Web and Mobile", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo, Flutter, Dart"),
+        ("Web and Mobile", "TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, React Native, Expo"),
         ("Data Engineering", "Apache Kafka, Apache Spark, Hadoop HDFS, Cassandra, Redis, PostgreSQL, MySQL, SQL"),
         ("Computer Vision and ML", "Python, OpenCV, YOLO, PyTorch, CVAT"),
         ("DevOps and Tools", "Docker, Grafana, GitHub, Linux, Unity Engine, Canva"),
